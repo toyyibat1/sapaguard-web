@@ -3,7 +3,7 @@
  * fake-indexeddb. Queries use roles and labels, the way a user (or a
  * screen reader) finds things, rather than CSS classes.
  */
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
@@ -64,7 +64,8 @@ describe('SapaGuard', () => {
     const user = renderApp()
 
     await user.click(await screen.findByRole('button', { name: 'Delete "Bolt to Yaba"' }))
-    expect(screen.queryByText('Bolt to Yaba')).not.toBeInTheDocument()
+    // The delete is async (IndexedDB write → live query re-runs), so wait for it.
+    await waitFor(() => expect(screen.queryByText('Bolt to Yaba')).not.toBeInTheDocument())
 
     await user.click(screen.getByRole('button', { name: 'Undo' }))
     expect(await screen.findByText('Bolt to Yaba')).toBeInTheDocument()
@@ -85,7 +86,8 @@ describe('SapaGuard', () => {
     await user.click(screen.getByRole('button', { name: /^Bolt to Lekki/ }))
     dialog = screen.getByRole('dialog', { name: 'Edit transaction' })
     await user.click(within(dialog).getByRole('button', { name: 'Delete' }))
-    expect(screen.queryByText('Bolt to Lekki')).not.toBeInTheDocument()
+    // The delete is async (IndexedDB write → live query re-runs), so wait for it.
+    await waitFor(() => expect(screen.queryByText('Bolt to Lekki')).not.toBeInTheDocument())
   })
 
   it('raises the Sapa Shield alarm when spending outruns the month', async () => {
