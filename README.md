@@ -16,8 +16,8 @@
 </p>
 
 <p align="center">
-  <a href="https://YOUR_GITHUB_USERNAME.github.io/sapaguard-web/"><b>▶ Live demo</b></a> ·
-  <a href="https://github.com/YOUR_GITHUB_USERNAME/sapaguard">📱 Mobile app (Flutter)</a>
+  <a href="https://toyyibat1.github.io/sapaguard-web/"><b>▶ Live demo</b></a> ·
+  <a href="https://github.com/toyyibat1/sapaguard">📱 Mobile app (Flutter)</a>
 </p>
 
 <p align="center"><img src="docs/screenshots/dashboard-desktop.png" alt="SapaGuard dashboard: balance, Sapa Shield risk meter, spending donut and transaction list" width="760"/></p>
@@ -55,7 +55,7 @@ Generic budget apps don't fit how money moves for many young Nigerians:
 
 SapaGuard has categories for all of these and a **Sapa Shield** that compares how fast you're spending with how fast the month is passing.
 
-This is the **web version** of the [SapaGuard Flutter app](https://github.com/YOUR_GITHUB_USERNAME/sapaguard). Both apps share the same rules (see [Relationship to the mobile app](#relationship-to-the-mobile-app)). Like the mobile app it is **private by design**: no accounts, no server and no analytics. Everything is stored in your browser.
+This is the **web version** of the [SapaGuard Flutter app](https://github.com/toyyibat1/sapaguard). Both apps share the same rules (see [Relationship to the mobile app](#relationship-to-the-mobile-app)). Like the mobile app it is **private by design**: no accounts, no server and no analytics. Everything is stored in your browser.
 
 ## Features
 
@@ -104,7 +104,7 @@ What I chose **not** to add, and why:
 You need **Node.js 24 or newer** (`.nvmrc` pins Node 26 LTS). Check with `node -v`. On a Mac without Node, the simplest way to get it is the installer at [nodejs.org](https://nodejs.org).
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/sapaguard-web.git
+git clone https://github.com/toyyibat1/sapaguard-web.git
 cd sapaguard-web
 npm install
 npm run dev          # http://localhost:5173
