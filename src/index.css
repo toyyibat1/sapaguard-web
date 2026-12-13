@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+
+/* Dark mode follows a `dark` class on <html> (set by useTheme), not the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens: the same palette as the Flutter app. Each becomes a utility, e.g. bg-obsidian, text-mint. */
+@theme {
+  --color-obsidian: #0d0f12;
+  --color-surface: #161a1f;
+  --color-offwhite: #f8fafc;
+  --color-mint: #10b981;
+  --color-lime: #a3e635;
+  --color-coral: #f43f5e;
+  --color-amber: #f59e0b;
+  --color-sky: #38bdf8;
+  --color-violet: #8b5cf6;
+
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply min-h-dvh bg-offwhite font-sans text-slate-900 antialiased dark:bg-obsidian dark:text-slate-100;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-mint;
+  }
+}
